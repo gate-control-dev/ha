@@ -1,0 +1,122 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Połącz urządzenie Steronix",
+        "description": "Utwórz token w portalu Steronix: Zarządzanie → Integracje → Utwórz token. Jest pokazywany tylko raz; wklej go tutaj.",
+        "data": {
+          "token": "Token"
+        },
+        "data_description": {
+          "token": "Token integracji, zaczyna się od stx_"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Zaawansowane",
+            "description": "Potrzebne tylko dla serwera innego niż chmura Steronix.",
+            "data": {
+              "url": "Serwer"
+            },
+            "data_description": {
+              "url": "API integracji serwera Steronix. Zostaw domyślny, chyba że ktoś zalecił inaczej."
+            }
+          }
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nowy token dla {name}",
+        "description": "Token urządzenia {name} już nie działa: wygasł, został unieważniony albo urządzenie zmieniło właściciela. Utwórz w portalu nowy token dla tego samego urządzenia i wklej go tutaj.",
+        "data": {
+          "token": "Token"
+        },
+        "data_description": {
+          "token": "Nowy token integracji, zaczyna się od stx_"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Token jest nieprawidłowy: nieznany, wygasły lub unieważniony.",
+      "cannot_connect": "Brak połączenia z serwerem Steronix. Spróbuj później.",
+      "too_many_requests": "Zbyt wiele żądań. Odczekaj minutę i spróbuj ponownie.",
+      "invalid_url": "Adres serwera musi zaczynać się od https://.",
+      "unknown": "Nieoczekiwany błąd."
+    },
+    "abort": {
+      "already_configured": "To urządzenie jest już skonfigurowane.",
+      "reauth_successful": "Nowy token działa.",
+      "wrong_device": "Ten token jest dla innego urządzenia. Utwórz token dla tego samego urządzenia."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Opcje Steronix",
+        "data": {
+          "relay_1_gate": "Przekaźnik 1: typ bramy",
+          "relay_2_gate": "Przekaźnik 2: typ bramy",
+          "input_1_gate": "Wejście 1: typ bramy",
+          "input_1_closed": "Wejście 1: zwarty styk oznacza",
+          "input_2_gate": "Wejście 2: typ bramy",
+          "input_2_closed": "Wejście 2: zwarty styk oznacza",
+          "fallback_interval": "Odpytywanie, gdy aktualizacje na żywo nie działają"
+        },
+        "data_description": {
+          "fallback_interval": "Zmiany przychodzą na żywo. Tylko gdy to nie działa, integracja odpytuje urządzenie co tyle sekund."
+        }
+      }
+    }
+  },
+  "selector": {
+    "gate_type": {
+      "options": {
+        "swing": "Brama skrzydłowa",
+        "sliding": "Brama przesuwna",
+        "barrier": "Szlaban"
+      }
+    },
+    "closed_means": {
+      "options": {
+        "closed": "Brama zamknięta",
+        "open": "Brama otwarta"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "relay": {
+        "name": "Przekaźnik {number}"
+      }
+    },
+    "binary_sensor": {
+      "input": {
+        "name": "Wejście {number}"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "Token już nie działa. Podaj nowy token."
+    },
+    "cannot_connect": {
+      "message": "Brak połączenia z serwerem Steronix: {error}"
+    },
+    "device_offline": {
+      "message": "Urządzenie jest offline; nic do niego nie wysłano."
+    },
+    "relay_blocked": {
+      "message": "Urządzenie odmówiło: przekaźnik blokuje harmonogram lub ręczna blokada."
+    },
+    "no_answer": {
+      "message": "Urządzenie nie odpowiedziało na czas. Brama mogła się otworzyć albo nie."
+    },
+    "rate_limited": {
+      "message": "Zbyt wiele otwarć. Spróbuj za {seconds} s."
+    },
+    "relay_not_allowed": {
+      "message": "Ten token nie może otwierać tego przekaźnika."
+    },
+    "unavailable": {
+      "message": "Usługa Steronix jest teraz niedostępna. Spróbuj później."
+    }
+  }
+}

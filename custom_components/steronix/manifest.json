@@ -1,0 +1,13 @@
+{
+  "domain": "steronix",
+  "name": "Steronix",
+  "codeowners": ["@DiXmon"],
+  "config_flow": true,
+  "documentation": "https://github.com/gate-control-dev/ha",
+  "integration_type": "device",
+  "iot_class": "cloud_polling",
+  "issue_tracker": "https://github.com/gate-control-dev/ha/issues",
+  "loggers": ["steronix"],
+  "requirements": ["python-steronix==0.1.0"],
+  "version": "0.1.0"
+}
