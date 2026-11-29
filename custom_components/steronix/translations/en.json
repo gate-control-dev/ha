@@ -1,0 +1,122 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect a Steronix device",
+        "description": "Create a token in the Steronix portal: Controls → Integrations → Create token. It is shown once; paste it here.",
+        "data": {
+          "token": "Token"
+        },
+        "data_description": {
+          "token": "The integration token, it starts with stx_"
+        },
+        "sections": {
+          "advanced": {
+            "name": "Advanced",
+            "description": "Only needed for a server other than the Steronix cloud.",
+            "data": {
+              "url": "Server"
+            },
+            "data_description": {
+              "url": "The integrations API of the Steronix server. Leave the default unless told otherwise."
+            }
+          }
+        }
+      },
+      "reauth_confirm": {
+        "title": "New token for {name}",
+        "description": "The token of {name} no longer works: it expired, it was revoked, or the device changed owner. Create a new token for the same device in the portal and paste it here.",
+        "data": {
+          "token": "Token"
+        },
+        "data_description": {
+          "token": "The new integration token, it starts with stx_"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "The token is not valid: it is unknown, expired or revoked.",
+      "cannot_connect": "Cannot reach the Steronix server. Try again later.",
+      "too_many_requests": "Too many requests. Wait a minute and try again.",
+      "invalid_url": "The server address must start with https://.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This device is already configured.",
+      "reauth_successful": "The new token works.",
+      "wrong_device": "This token is for another device. Create a token for the same device."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Steronix options",
+        "data": {
+          "relay_1_gate": "Relay 1: gate type",
+          "relay_2_gate": "Relay 2: gate type",
+          "input_1_gate": "In 1: gate type",
+          "input_1_closed": "In 1: a closed contact means",
+          "input_2_gate": "In 2: gate type",
+          "input_2_closed": "In 2: a closed contact means",
+          "fallback_interval": "Polling interval when live updates fail"
+        },
+        "data_description": {
+          "fallback_interval": "Changes arrive live. Only when that fails does the integration poll the device, every this many seconds."
+        }
+      }
+    }
+  },
+  "selector": {
+    "gate_type": {
+      "options": {
+        "swing": "Swing gate",
+        "sliding": "Sliding gate",
+        "barrier": "Barrier"
+      }
+    },
+    "closed_means": {
+      "options": {
+        "closed": "Gate closed",
+        "open": "Gate open"
+      }
+    }
+  },
+  "entity": {
+    "button": {
+      "relay": {
+        "name": "Relay {number}"
+      }
+    },
+    "binary_sensor": {
+      "input": {
+        "name": "In {number}"
+      }
+    }
+  },
+  "exceptions": {
+    "auth_failed": {
+      "message": "The token no longer works. Enter a new token."
+    },
+    "cannot_connect": {
+      "message": "Cannot reach the Steronix server: {error}"
+    },
+    "device_offline": {
+      "message": "The device is offline; nothing was sent to it."
+    },
+    "relay_blocked": {
+      "message": "The device refused: the schedule or the manual lock holds the relay."
+    },
+    "no_answer": {
+      "message": "The device did not answer in time. The gate may or may not have opened."
+    },
+    "rate_limited": {
+      "message": "Too many opens. Try again in {seconds} s."
+    },
+    "relay_not_allowed": {
+      "message": "This token may not open this relay."
+    },
+    "unavailable": {
+      "message": "The Steronix service is unavailable now. Try again later."
+    }
+  }
+}
