@@ -30,14 +30,18 @@ automation shows as `HA: automation`.
 
 ## Install
 
-With [HACS](https://hacs.xyz), where Steronix is in the default list:
+From the Marketplace built into Home Assistant 2026.11 and newer:
 
-[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=gate-control-dev&repository=ha&category=integration)
+[![Open in the Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=gate-control-dev&repository=ha&category=integration)
 
-1. In HACS, search for **Steronix** and open it (or use the button above).
-2. Press **Download**, then restart Home Assistant.
+1. Open **Settings → Marketplace**, search for **Steronix** and open it (or
+   use the button above).
+2. Press **Install**, then restart Home Assistant.
 
-There is no need to add this repository under Custom repositories.
+There is no need to add this repository by its GitHub link.
+
+Home Assistant 2026.10: install it the same way from
+[HACS](https://hacs.xyz), where Steronix is in the default list.
 
 By hand: copy `custom_components/steronix` into the `custom_components`
 folder of your Home Assistant configuration and restart.
