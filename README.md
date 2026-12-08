@@ -30,11 +30,14 @@ automation shows as `HA: automation`.
 
 ## Install
 
-With [HACS](https://hacs.xyz):
+With [HACS](https://hacs.xyz), where Steronix is in the default list:
 
-1. HACS → ⋮ → Custom repositories → add
-   `https://github.com/gate-control-dev/ha` as an **Integration**.
-2. Find **Steronix** in HACS, download it, and restart Home Assistant.
+[![Open in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=gate-control-dev&repository=ha&category=integration)
+
+1. In HACS, search for **Steronix** and open it (or use the button above).
+2. Press **Download**, then restart Home Assistant.
+
+There is no need to add this repository under Custom repositories.
 
 By hand: copy `custom_components/steronix` into the `custom_components`
 folder of your Home Assistant configuration and restart.
@@ -48,6 +51,8 @@ Home Assistant 2026.10 or newer.
    and choose an expiry. Copy the token: it is shown once.
 2. In Home Assistant, open **Settings → Devices & services → Add
    integration → Steronix** and paste the token.
+
+   [![Add the Steronix integration](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=steronix)
 
 One token is for one device. For a second device, create a second token and
 add the integration again. The same device cannot be added twice.
